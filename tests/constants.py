@@ -1,0 +1,5 @@
+EMAIL = "smerdova_29@gmail.com"
+PASSWORD = "3977"
+BASE_URL = "https://qa-desk.stand.praktikum-services.ru"
+REGISTRATION_PATH = "/regiatration"
+LOGIN_PATH = "/login"
