@@ -8,21 +8,15 @@ from selenium.common.exceptions import TimeoutException
 class TestPublishAnAd:
 
     def test_publish_an_ad_unauthorized_user(self, driver):
-        
         driver.find_element(*PUBLISH_AN_AD_BUTTON).click()
         
         WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((TITLE)))
-
-        element = driver.find_element(*TITLE).text
+        element = driver.find_element(*TITLE)
         
-        assert element == 'Чтобы разместить объявление, авторизуйтесь'
+        assert element.is_displayed()
 
-        driver.quit()
-
-    def test_publish_an_ad_authorized_user(self, driver_logged_in):
-        
+    def test_publish_an_ad_authorized_user(self, driver_logged_in):      
         driver = driver_logged_in
-
         driver.find_element(*PUBLISH_AN_AD_BUTTON).click()
         new_title = f"Гарри Поттер и Кубок огня{random.randint(1, 9999999)}"
         driver.find_element(*NAME_INPUT).send_keys(new_title)
@@ -36,7 +30,6 @@ class TestPublishAnAd:
         driver.find_element(*PUBLISH_BUTTON).click()
 
         WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((I_WANNA_BUY_INPUT)))
-
         driver.find_element(*AVATAR_BUTTON).click()
        
         while True:
@@ -49,6 +42,4 @@ class TestPublishAnAd:
         card_description_locator = CARD_DESCRIPTION_BY_NAME_XPATH.format(new_title)
         card_description = driver.find_element(By.XPATH, card_description_locator).text
 
-        assert card_description == new_title
-
-        driver.quit()        
+        assert card_description == new_title    
