@@ -17,10 +17,7 @@ def driver():
     driver.quit()
 
 @pytest.fixture
-def driver_logged_in():
-    driver = webdriver.Chrome()
-    driver.get(paths.BASE_URL)
-
+def driver_logged_in(driver):
     driver.find_element(*LOGIN_AND_REGISTRY_BUTTON).click()
 
     WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((EMAIL_INPUT)))
@@ -31,6 +28,4 @@ def driver_logged_in():
 
     WebDriverWait(driver, 3).until(expected_conditions.visibility_of_element_located((AVATAR_BUTTON)))
 
-    yield driver
-
-    driver.quit()
+    return driver
